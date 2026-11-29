@@ -226,7 +226,7 @@ WINTER = [("NOV","30","Mon","Christmas Lunch","12:00 pm · Mandarin Restaurant, 
 
 page("events.html", "Schedule & Events | Challenge Golf", "Our winter golf schedule, the Christmas Lunch, the CG35 celebration and other events.",
      phero("Events", "Schedule & events", "Golf dates, social events and celebrations that bring participants, families, volunteers and supporters together all year round."),
-     f'''<section><div class="wrap"><span class="sec-k">Winter 2026 – 2027</span><h2>Winter schedule</h2>
+     f'''<section id="winter-schedule"><div class="wrap"><span class="sec-k">Winter 2026 – 2027</span><h2>Winter schedule</h2>
 <p class="lead">Indoor golf runs Mondays, 1–3 pm, at Birdies Indoor Golf Oakville, 504 Iroquois Shore Rd, Unit 8. <a class="tlink" href="{BIRDIES_MAP}" target="_blank" rel="noopener">Get directions →</a></p>
 <div class="tiles">{''.join(tile(*w) for w in WINTER)}</div>
 <p class="legend"><span class="k sp"></span>Special event <span class="k"></span>Indoor golf <span class="k off"></span>No golf</p></div></section>
@@ -498,9 +498,10 @@ page("members.html", "Members | Challenge Golf", "Registration and sign-ups for 
 <div class="card g"><h3>2027 Tournaments</h3><p><b>Monday, August 23, 2027</b> and <b>Monday, October 18, 2027</b> at Granite Ridge Golf Club, first tee 10:00 am. Groups of four, best ball, each participant paired with a volunteer. Registration opens in summer 2027.</p><div class="m">Subsidized fee</div></div>
 </div>
 <h2 class="center" style="margin-top:46px">Key dates</h2>
+<p class="center" style="margin:-6px 0 24px"><a class="tlink" href="events.html#winter-schedule">View the full program schedule →</a></p>
 <div class="tiles big mtiles">
 {tile("NOV 2026","30","Mon","Christmas Lunch","Monday, November 30, 2026 · 12:00 pm · Mandarin Restaurant, 3105 Dundas St W · $25 cash only","","")}
-{tile("JAN 2027","11","Mon","Winter Program 2027","Mondays, 1–3 pm, Jan 11 – Apr 19, 2027 at Birdies Indoor Golf Oakville. <b>Registration open below.</b>","special","")}
+{tile("JAN 2027","11","Mon","Winter Program 2027","Mondays, 1–3 pm, Jan 11 – Apr 19, 2027 at Birdies Indoor Golf Oakville. <b>Registration open below.</b> <a class='tlink' href='events.html#winter-schedule'>See all dates →</a>","special","")}
 {tile("APR 2027","17","Sat","CG35 Celebration","Saturday, April 17, 2027 · 2–9 pm · Oakville Conference Centre. <a class='tlink' href='cg35.html'>Tickets →</a>","","")}
 {tile("2027","TBA","Summer","Summer Program 2027","Registration to be announced.","","")}
 {tile("AUG 2027","23","Mon","Tournament #1","Monday, August 23, 2027 · Granite Ridge Golf Club · first tee 10:00 am. Registration opens in the summer.","","")}
