@@ -96,6 +96,32 @@ window.cgSettings.then(function(d){if(!d||!d.announcements||!d.announcements.len
   if(a.url&&a.url.indexOf('http')===0){var l=document.createElement('a');l.href=a.url;l.textContent=(a.link_text||'Learn more')+' \u2192';e.appendChild(l);}return e.outerHTML}).join('');b.hidden=false;});
 })();</script>"""
 
+# ---- Announcement bar: built-in messages, used only when the Settings sheet has none.
+# Each one shows only from its "from" date to its "to" date, so old messages disappear on their own.
+import json
+DEFAULT_ANNOUNCEMENTS = [
+    {"from": "2026-12-01", "to": "2027-01-04", "msg": "Happy holidays from Challenge Golf! Winter program registration is now open. We start Monday, January 11.", "url": "members.html#winter-registration", "link_text": "Register now"},
+    {"from": "2027-01-05", "to": "2027-01-11", "msg": "Winter program starts Monday, January 11 at Birdies Indoor Golf. Registration is open!", "url": "members.html#winter-registration", "link_text": "Register now"},
+]
+SETTINGS_JS = """<script>(function(){
+var K='cgset',s=null;try{var c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.t<300000)s=c.d;}catch(e){}
+window.cgSettings=s?Promise.resolve(s):fetch('""" + SETTINGS_URL + """').then(function(r){return r.json()}).then(function(d){try{sessionStorage.setItem(K,JSON.stringify({t:Date.now(),d:d}))}catch(e){}return d}).catch(function(){return null});
+var DEF=""" + json.dumps(DEFAULT_ANNOUNCEMENTS) + """;
+function today(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);}
+window.cgSettings.then(function(d){var t=today(),list=(d&&d.announcements&&d.announcements.length)?d.announcements:DEF.filter(function(x){return x.from<=t&&t<=x.to;});
+ var b=document.getElementById('cgbanner');if(!b||!list.length)return;b.replaceChildren();
+ list.forEach(function(a){var e=document.createElement('div');e.className='cgb';var p=document.createElement('span');p.textContent=a.msg;e.appendChild(p);
+  if(a.url&&/^(https?:\\/\\/|[\\w-]+\\.html)/.test(a.url)){var l=document.createElement('a');l.href=a.url;l.textContent=(a.link_text||'Learn more')+' \\u2192';e.appendChild(l);}b.appendChild(e);});
+ b.hidden=false;});
+})();</script>"""
+
+# ---- Removes anything marked with data-end="YYYY-MM-DD" once that date has passed,
+# and keeps lists marked data-max="N" to their first N remaining items.
+AUTO_JS = """<script>(function(){var t=new Date(),d=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+document.querySelectorAll('[data-end]').forEach(function(e){if(e.getAttribute('data-end')<d)e.remove();});
+document.querySelectorAll('[data-max]').forEach(function(c){Array.prototype.slice.call(c.children,+c.getAttribute('data-max')).forEach(function(e){e.remove();});});
+})();</script>"""
+
 def page(fname, title, desc, hero, main, extra_head=""):
     html = f'''<!doctype html><html lang="en"><head>
 <!-- Google tag (gtag.js) -->
@@ -108,7 +134,7 @@ def page(fname, title, desc, hero, main, extra_head=""):
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{extra_head}
 <title>{title}</title><meta name="description" content="{desc}"><link rel="icon" href="{LOGO}"><link rel="stylesheet" href="css/style.css?v={VERSION}"></head>
-<body><div class="cgbanner" id="cgbanner" hidden></div><header class="sitehead" id="sitehead">{header(fname)}</header><div class="top">{hero}</div>{SWOOSH}<main id="main">{main}</main>{FOOTER}{VIDEO_JS}{SETTINGS_JS}</body></html>'''
+<body><div class="cgbanner" id="cgbanner" hidden></div><header class="sitehead" id="sitehead">{header(fname)}</header><div class="top">{hero}</div>{SWOOSH}<main id="main">{main}</main>{FOOTER}{VIDEO_JS}{SETTINGS_JS}{AUTO_JS}</body></html>'''
     open(os.path.join(OUT, fname), "w").write(html)
 
 HERO_IMG = {"Members": ("winter-team", "50% 50%"), "About us": ("group-lanai", "50% 50%"), "Programs": ("range-lineup", "50% 60%"), "Events": ("putting-green-four", "50% 45%"),
@@ -149,10 +175,12 @@ page("index.html", "Challenge Golf | Golf for the Physically Challenged, Oakvill
 </div></div></section>
 
 <section><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px"><div><span class="sec-k">Events</span><h2 style="margin-bottom:0">Coming up</h2></div><a class="more" style="color:var(--red);font-weight:700" href="events.html">Full schedule →</a></div>
-<div class="ev" style="margin-top:26px">
-<a href="events.html"><small>NOV 13 – DEC 7</small><h4>GIVEOakville 2026</h4><p>Support us in the Oakville Community Foundation's giving campaign.</p></a>
-<a href="events.html#christmas"><small>MON · NOV 30</small><h4>Christmas Luncheon</h4><p>Noon at Mandarin Erin Mills · $25 cash only</p></a>
-<a href="programs.html#winter"><small>MON · JAN 11</small><h4>Winter Program begins</h4><p>Mondays 1–3 pm at Birdies Indoor Golf</p></a>
+<div class="ev" data-max="3" style="margin-top:26px">
+<a href="events.html data-end="2026-12-07""><small>NOV 13 – DEC 7</small><h4>GIVEOakville 2026</h4><p>Support us in the Oakville Community Foundation's giving campaign.</p></a>
+<a href="events.html#christmas" data-end="2026-11-30"><small>MON · NOV 30</small><h4>Christmas Luncheon</h4><p>Noon at Mandarin Erin Mills · $25 cash only</p></a>
+<a href="programs.html#winter" data-end="2027-01-11"><small>MON · JAN 11</small><h4>Winter Program begins</h4><p>Mondays 1–3 pm at Birdies Indoor Golf</p></a>
+<a href="cg35.html" data-end="2027-04-17"><small>SAT · APR 17</small><h4>CG35 Celebration</h4><p>Our 35th anniversary · Oakville Conference Centre</p></a>
+<a href="events.html" data-end="2027-08-23"><small>MON · AUG 23</small><h4>Tournament #1</h4><p>Granite Ridge Golf Club · first tee 10 am</p></a>
 </div><div style="margin-top:40px">{banner_cg35()}</div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px"><div><span class="sec-k">Life at Challenge Golf</span><h2 style="margin-bottom:0">Believe. Swing. Belong.</h2></div><a style="color:var(--red);font-weight:700" href="gallery.html">See the gallery →</a></div>
@@ -213,6 +241,25 @@ page("programs.html", "Programs | Challenge Golf", "Summer, winter, tournaments 
 def tile(mon, day, wk, title, text="", kind="", id_=""):
     i = f' id="{id_}"' if id_ else ""
     return (f'<div class="tile {kind}"{i}><div class="cal"><small>{mon}</small><b>{day}</b><span>{wk}</span></div>'
+            f'<div><h4>{title}</h4>{"<p>"+text+"</p>" if text else ""}</div></div>')
+# Dated tiles get data-end, so they disappear from the site after their date, and the year is
+# left off the calendar badge to keep it tidy. Undated tiles (TBA/TBD) keep their year.
+MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
+FALL_YEAR, SPRING_YEAR = "2026", "2027"  # year for NOV/DEC tiles and for JAN-OCT tiles with no year given
+TILE_END = {"Winter Program 2027": "2027-04-19"}  # tiles that should stay up past their first date
+def tile(mon, day, wk, title, text="", kind="", id_=""):
+    parts, end = mon.split(), TILE_END.get(title, "")
+    if day.isdigit() and parts and parts[0] in MONTHS:
+        year = parts[1] if len(parts) > 1 else (FALL_YEAR if parts[0] in ("NOV", "DEC") else SPRING_YEAR)
+        m, dd = MONTHS[parts[0]], int(day)
+        if wk.startswith("to "):  # a date range such as "to Dec 7"
+            m2, d2 = wk[3:].split()
+            m, dd = MONTHS[m2.upper()], int(d2)
+        end = end or f"{year}-{m:02d}-{dd:02d}"
+        mon = parts[0]
+    i = f' id="{id_}"' if id_ else ""
+    e = f' data-end="{end}"' if end else ""
+    return (f'<div class="tile {kind}"{i}{e}><div class="cal"><small>{mon}</small><b>{day}</b><span>{wk}</span></div>'
             f'<div><h4>{title}</h4>{"<p>"+text+"</p>" if text else ""}</div></div>')
 
 BIRDIES_SHORT = "1–3 pm · Birdies Indoor Golf"
