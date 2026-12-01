@@ -176,7 +176,7 @@ page("index.html", "Challenge Golf | Golf for the Physically Challenged, Oakvill
 
 <section><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px"><div><span class="sec-k">Events</span><h2 style="margin-bottom:0">Coming up</h2></div><a class="more" style="color:var(--red);font-weight:700" href="events.html">Full schedule →</a></div>
 <div class="ev" data-max="3" style="margin-top:26px">
-<a href="events.html data-end="2026-12-07""><small>NOV 13 – DEC 7</small><h4>GIVEOakville 2026</h4><p>Support us in the Oakville Community Foundation's giving campaign.</p></a>
+<a href="events.html" data-end="2026-12-07"><small>NOV 13 – DEC 7</small><h4>GIVEOakville 2026</h4><p>Support us in the Oakville Community Foundation's giving campaign.</p></a>
 <a href="events.html#christmas" data-end="2026-11-30"><small>MON · NOV 30</small><h4>Christmas Luncheon</h4><p>Noon at Mandarin Erin Mills · $25 cash only</p></a>
 <a href="programs.html#winter" data-end="2027-01-11"><small>MON · JAN 11</small><h4>Winter Program begins</h4><p>Mondays 1–3 pm at Birdies Indoor Golf</p></a>
 <a href="cg35.html" data-end="2027-04-17"><small>SAT · APR 17</small><h4>CG35 Celebration</h4><p>Our 35th anniversary · Oakville Conference Centre</p></a>
