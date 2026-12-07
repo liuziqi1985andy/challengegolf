@@ -379,6 +379,20 @@ page("support.html", "Support Us | Challenge Golf", "Donate, volunteer, sponsor 
 <div class="logos" style="margin-top:30px">{''.join(f'<div><img src="img/sponsors/{s}.png" alt="{n}" title="{n}"></div>' for s,n in sponsors)}</div></div></section>''')
 
 # ------------------------------------------------------------------ CONTACT
+# Messages go to the "Challenge Golf Website Contact Form" Apps Script, which adds them
+# to the "Website Messages" tab of the Member Registry sheet and emails info@challengegolf.ca.
+CONTACT_URL = "https://script.google.com/macros/s/AKfycby76-5nHniPXm3W2priVXPPyechqSZlLfsaPpMM_Ed_5GfJv3wv1w8NrO5is9Dc_gFI/exec"
+CONTACT_JS = r"""<script>(function(){
+var f=document.getElementById('contactform');if(!f)return;
+var b=document.getElementById('contactsend'),er=document.getElementById('contacterr'),dn=document.getElementById('contactdone');
+f.addEventListener('submit',function(ev){ev.preventDefault();er.hidden=true;
+ if(!f.reportValidity())return;
+ b.disabled=true;b.textContent='Sending…';
+ fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f))}).then(function(r){return r.json()}).then(function(res){
+  if(!res||!res.ok)throw new Error('not ok');
+  f.hidden=true;dn.hidden=false;dn.focus();
+ }).catch(function(){er.hidden=false;b.disabled=false;b.textContent='Send message';});
+});})();</script>"""
 page("contact.html", "Contact Us | Challenge Golf", "Get in touch with Challenge Golf. Email info@challengegolf.ca.",
      phero("Contact", "We'd love to hear from you", "Questions about programs, volunteering, sponsorship or donations? Send us a message."),
      f'''<section><div class="wrap split top-align"><div>
@@ -388,13 +402,15 @@ page("contact.html", "Contact Us | Challenge Golf", "Get in touch with Challenge
 <div class="soc"><small>Follow us</small>{SOCIAL}</div></div>
 </div>
 <div class="ticket"><h3 style="font-family:var(--serif);font-size:28px;font-weight:400;text-transform:uppercase;margin-bottom:16px">Send a message</h3>
-<form action="https://formsubmit.co/{EMAIL}" method="POST">
-<input type="hidden" name="_subject" value="New message from the Challenge Golf website"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<form id="contactform" action="{CONTACT_URL}" method="POST">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="f2"><label><span class="sr">Your name</span><input class="f" name="name" placeholder="Your name" required autocomplete="name"></label><label><span class="sr">Email</span><input class="f" type="email" name="email" placeholder="Email" required autocomplete="email"></label></div>
 <label><span class="sr">Phone (optional)</span><input class="f" type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel"></label>
 <label><span class="sr">I'm interested in</span><select class="f" name="interest"><option value="">I'm interested in…</option><option>Visiting / joining a program</option><option>Volunteering</option><option>Sponsoring</option><option>Donating</option><option>Other</option></select></label>
 <label><span class="sr">Message</span><textarea class="f tall" name="message" placeholder="Message" required></textarea></label>
-<button class="btn btn-red" type="submit" style="justify-self:start">Send message</button></form></div></div></section>''')
+<button class="btn btn-red" type="submit" style="justify-self:start" id="contactsend">Send message</button>
+<p id="contacterr" role="alert" hidden style="color:var(--red);font-weight:700;margin:0">Sorry, your message could not be sent. Please email us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></form>
+<div id="contactdone" hidden tabindex="-1" role="status"><h3 style="font-family:var(--serif);font-size:24px;font-weight:400;text-transform:uppercase;margin-bottom:10px">Thank you!</h3><p>Your message has been sent. We'll get back to you soon. If it's urgent, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></div></div></section>''' + CONTACT_JS)
 
 
 # ------------------------------------------------------------------ MEMBERS (draft, not in menu yet)
