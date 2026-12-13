@@ -171,14 +171,17 @@ page("index.html", "Challenge Golf | Golf for the Physically Challenged, Oakvill
 <div class="grid3">
 <div class="card"><h3>Summer Program</h3><p>Weekly sessions on the driving range at Tee Zone, May to early October.</p><div class="m">Mondays · 1:00–2:30 pm</div><a class="more" href="programs.html#summer">Details →</a></div>
 <div class="card g"><h3>Winter Program</h3><p>Keep your swing going all winter on indoor simulators at Birdies Indoor Golf.</p><div class="m">Mondays · 1–3 pm · from Jan 11, 2027</div><a class="more" href="programs.html#winter">Details →</a></div>
-<div class="card r"><h3>Caregiver Support</h3><p>"Beyond Caregiving": a monthly support group for the people who make participation possible.</p><div class="m">Monthly · St. Paul's United Church</div><a class="more" href="programs.html#caregivers">Details →</a></div>
+<div class="card r"><h3>Caregiver Support</h3><p>"Beyond Caregiving": a monthly support group for the people who make participation possible.</p><div class="m">First Thursdays · 1:30–3:30 pm · St. Paul's United Church</div><a class="more" href="programs.html#caregivers">Details →</a></div>
 </div></div></section>
 
 <section><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px"><div><span class="sec-k">Events</span><h2 style="margin-bottom:0">Coming up</h2></div><a class="more" style="color:var(--red);font-weight:700" href="events.html">Full schedule →</a></div>
 <div class="ev" data-max="3" style="margin-top:26px">
 <a href="events.html" data-end="2026-12-07"><small>NOV 13 – DEC 7</small><h4>GIVEOakville 2026</h4><p>Support us in the Oakville Community Foundation's giving campaign.</p></a>
 <a href="events.html#christmas" data-end="2026-11-30"><small>MON · NOV 30</small><h4>Christmas Luncheon</h4><p>Noon at Mandarin Erin Mills · $25 cash only</p></a>
+<a href="programs.html#caregivers" data-end="2027-01-07"><small>THU · JAN 7</small><h4>Beyond Caregiving</h4><p>Caregiver support group · 1:30–3:30 pm · St. Paul's United Church</p></a>
 <a href="programs.html#winter" data-end="2027-01-11"><small>MON · JAN 11</small><h4>Winter Program begins</h4><p>Mondays 1–3 pm at Birdies Indoor Golf</p></a>
+<a href="programs.html#caregivers" data-end="2027-02-04"><small>THU · FEB 4</small><h4>Beyond Caregiving</h4><p>Caregiver support group · 1:30–3:30 pm · St. Paul's United Church</p></a>
+<a href="programs.html#caregivers" data-end="2027-03-04"><small>THU · MAR 4</small><h4>Beyond Caregiving</h4><p>Caregiver support group · 1:30–3:30 pm · St. Paul's United Church</p></a>
 <a href="cg35.html" data-end="2027-04-17"><small>SAT · APR 17</small><h4>CG35 Celebration</h4><p>Our 35th anniversary · Oakville Conference Centre</p></a>
 <a href="events.html" data-end="2027-08-23"><small>MON · AUG 23</small><h4>Tournament #1</h4><p>Granite Ridge Golf Club · first tee 10 am</p></a>
 </div><div style="margin-top:40px">{banner_cg35()}</div></div></section>
@@ -229,7 +232,7 @@ page("programs.html", "Programs | Challenge Golf", "Summer, winter, tournaments 
 {pcard("tournaments","Golf Tournaments","Twice a season","Two tournaments a year at Granite Ridge Golf Club, a chance to get out on the course and enjoy a full day of golf. Each participant is paired with a volunteer.",
  [("Where","Granite Ridge Golf Club"),("How often","Two tournaments each season"),("Format","Groups of four, best ball, double-bogey maximum. Each participant is paired with a volunteer."),("Cost","Subsidized fee")],"golf tournament at Granite Ridge","#e2f0f4")}
 {pcard("caregivers","Beyond Caregiving","New in 2026","A support group for caregivers, giving them time, support and a community of their own, led by a professional facilitator.",
- [("When","One 2-hour session a month, Thursdays"),("Where","St. Paul's United Church, Oakville"),("Led by","A professional facilitator"),("Cost","Free")],"caregiver group","#fde9e4")}
+ [("When","First Thursday of each month, 1:30–3:30 pm"),("Next dates","January 7, February 4 and March 4, 2027"),("Where","St. Paul's United Church, Oakville"),("Led by","A professional facilitator"),("Cost","Free")],"caregiver group","#fde9e4")}
 <div class="banner green" style="margin-top:40px"><span class="seal"><img src="{LOGO}" alt=""></span><div><h3>Come and visit us first</h3><p>We encourage all new participants and volunteers to come out and visit a session before deciding to join. Spaces are limited, and registration forms are sent out each season, so contact us to arrange a visit.</p></div><a class="btn" href="contact.html">Contact us</a></div>
 </div></section>
 
@@ -263,10 +266,11 @@ def tile(mon, day, wk, title, text="", kind="", id_=""):
             f'<div><h4>{title}</h4>{"<p>"+text+"</p>" if text else ""}</div></div>')
 
 BIRDIES_SHORT = "1–3 pm · Birdies Indoor Golf"
+CARE_SHORT = "Caregiver support group · 1:30–3:30 pm · St. Paul's United Church · <a class=\"tlink\" href=\"programs.html#caregivers\">Details →</a>"
 WINTER = [("NOV","30","Mon","Christmas Lunch","12:00 pm · Mandarin Restaurant, 3105 Dundas St W · $25 cash only","special","christmas"),
-  ("JAN","11","Mon","Winter program starts",BIRDIES_SHORT,"",""),("JAN","18","Mon","Indoor golf",BIRDIES_SHORT,"",""),("JAN","25","Mon","Indoor golf",BIRDIES_SHORT,"",""),
-  ("FEB","1","Mon","Indoor golf",BIRDIES_SHORT,"",""),("FEB","8","Mon","Indoor golf",BIRDIES_SHORT,"",""),("FEB","15","Mon","No golf · Family Day","","off",""),("FEB","22","Mon","Indoor golf",BIRDIES_SHORT,"",""),
-  ("MAR","1","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","8","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","15","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","22","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","29","Mon","No golf · Easter Monday","","off",""),
+  ("JAN","7","Thu","Beyond Caregiving",CARE_SHORT,"care",""),("JAN","11","Mon","Winter program starts",BIRDIES_SHORT,"",""),("JAN","18","Mon","Indoor golf",BIRDIES_SHORT,"",""),("JAN","25","Mon","Indoor golf",BIRDIES_SHORT,"",""),
+  ("FEB","1","Mon","Indoor golf",BIRDIES_SHORT,"",""),("FEB","4","Thu","Beyond Caregiving",CARE_SHORT,"care",""),("FEB","8","Mon","Indoor golf",BIRDIES_SHORT,"",""),("FEB","15","Mon","No golf · Family Day","","off",""),("FEB","22","Mon","Indoor golf",BIRDIES_SHORT,"",""),
+  ("MAR","1","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","4","Thu","Beyond Caregiving",CARE_SHORT,"care",""),("MAR","8","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","15","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","22","Mon","Indoor golf",BIRDIES_SHORT,"",""),("MAR","29","Mon","No golf · Easter Monday","","off",""),
   ("APR","5","Mon","Indoor golf",BIRDIES_SHORT,"",""),("APR","12","Mon","Indoor golf",BIRDIES_SHORT,"",""),
   ("APR","17","Sat","CG35 · 35th Anniversary Celebration","2–9 pm · Oakville Conference Centre · <a class=\"tlink\" href=\"https://ocf.fcsuite.com/erp/donate/list/event?event_date_id=2274\" target=\"_blank\" rel=\"noopener\">Buy tickets →</a>","special","cg35"),
   ("APR","19","Mon","Last day of indoor golf",BIRDIES_SHORT,"","")]
@@ -276,7 +280,7 @@ page("events.html", "Schedule & Events | Challenge Golf", "Our winter golf sched
      f'''<section id="winter-schedule"><div class="wrap"><span class="sec-k">Winter 2026 – 2027</span><h2>Winter schedule</h2>
 <p class="lead">Indoor golf runs Mondays, 1–3 pm, at Birdies Indoor Golf Oakville, 504 Iroquois Shore Rd, Unit 8. <a class="tlink" href="{BIRDIES_MAP}" target="_blank" rel="noopener">Get directions →</a></p>
 <div class="tiles">{''.join(tile(*w) for w in WINTER)}</div>
-<p class="legend"><span class="k sp"></span>Special event <span class="k"></span>Indoor golf <span class="k off"></span>No golf</p></div></section>
+<p class="legend"><span class="k sp"></span>Special event <span class="k"></span>Indoor golf <span class="k off"></span>No golf <span class="k care"></span>Caregiver support</p></div></section>
 
 <section class="white"><div class="wrap"><span class="sec-k">More events</span><h2>Throughout the year</h2>
 <div class="tiles big">
