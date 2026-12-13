@@ -450,3 +450,4 @@ section.tight{padding-top:40px}
 .cgbanner a{color:#2b1a00;text-decoration:underline;margin-left:10px;white-space:nowrap}
 .regclosed{background:#fff4e5;border:2px solid #f0a33a;border-radius:14px;padding:18px 22px;font-weight:600;margin-top:18px}
 form[hidden],.regform[hidden],.regdone[hidden]{display:none!important}
+.tile.care{background:#fde9e4}.legend .k.care{background:#fde9e4;border-color:#f3cfc5}
